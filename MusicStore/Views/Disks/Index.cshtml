@@ -1,0 +1,38 @@
+@model IEnumerable<MusicStore.Models.Disk>
+
+@{
+    ViewData["Title"] = "Disks";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Disks</h2>
+    <a asp-controller="Disks" asp-action="Create" class="btn btn-primary">Create Disk</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Release Date</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.DiskId</td>
+            <td>@item.DiskName</td>
+            <td>@item.ReleaseDate?.ToString("d")</td>
+            <td>@item.Price</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.DiskId" class="btn btn-sm btn-outline-primary">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.DiskId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.DiskId" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

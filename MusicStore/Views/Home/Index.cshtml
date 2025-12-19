@@ -1,0 +1,69 @@
+@model MusicStore.Controllers.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">MusicStore Dashboard</h1>
+    <div>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary me-2">Register</a>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary">Login</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Musicians</h5>
+                <p class="card-text">Count: @Model.MusiciansCount</p>
+                <a asp-controller="Musicians" asp-action="Index" class="btn btn-sm btn-primary">Manage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Groups</h5>
+                <p class="card-text">Count: @Model.GroupsCount</p>
+                <a asp-controller="Groups" asp-action="Index" class="btn btn-sm btn-primary">Manage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Styles</h5>
+                <p class="card-text">Count: @Model.StylesCount</p>
+                <a asp-controller="Styles" asp-action="Index" class="btn btn-sm btn-primary">Manage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Compositions</h5>
+                <p class="card-text">Count: @Model.CompositionsCount</p>
+                <a asp-controller="Compositions" asp-action="Index" class="btn btn-sm btn-primary">Manage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Disks</h5>
+                <p class="card-text">Count: @Model.DisksCount</p>
+                <a asp-controller="Disks" asp-action="Index" class="btn btn-sm btn-primary">Manage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title

@@ -60,6 +60,33 @@ namespace MusicStore.Controllers
             return View(list);
         }
 
-        // Admin create/edit/delete for Customers can be added similarly
+        // Admin create/edit/delete for Customers
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Create(Customer model)
+        {
+            if (!ModelState.IsValid) return View(model);
+            _db.Customers.Add(model);
+            await _db.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var c = await _db.Customers.FindAsync(id);
+            if (c == null) return NotFound();
+            return View(c);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var c = await _db.Customers.FindAsync(id);
+            if (c == null) return NotFound();
+            _db.Customers.Remove(c);
+            await _db.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

@@ -1,0 +1,19 @@
+@model MusicStore.Models.Group
+
+@{
+    ViewData["Title"] = "Group Details";
+}
+
+<h2>@Model.GroupName</h2>
+
+<p>Id: @Model.GroupId</p>
+
+<h4>Compositions</h4>
+<ul>
+@foreach(var c in Model.Compositions)
+{
+    <li>@c.CompositionName</li>
+}
+</ul>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>
